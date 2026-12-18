@@ -1,0 +1,155 @@
+name: Deploy DearwayPost to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm 12.29.0
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.29.0'
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Verify pnpm version
+        run: |
+          PNPM_VER=$(pnpm -v)
+          echo "Detected pnpm: $PNPM_VER"
+          test "$PNPM_VER" = "12.29.0"
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build static site
+        env:
+          ASTRO_SITE: https://zoezhangoao-beep.github.io
+          ASTRO_BASE: /DearwayPost
+        run: pnpm build
+
+      - name: Enforce noindex, nofollow and no-SEO-index gate
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            const distDir = path.resolve("dist");
+            if (!fs.existsSync(distDir)) {
+              console.error("ERROR: dist directory does not exist.");
+              process.exit(1);
+            }
+
+            const walk = (dir) => {
+              let files = [];
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) files = files.concat(walk(full));
+                else files.push(full);
+              }
+              return files;
+            };
+
+            const allFiles = walk(distDir);
+            const htmlFiles = allFiles.filter((f) => f.endsWith(".html"));
+            const expectedPages = [
+              "index.html",
+              "404.html",
+              "about/index.html",
+              "auth/index.html",
+              "contact/index.html",
+              "create/index.html",
+              "privacy/index.html",
+              "terms/index.html",
+            ];
+
+            for (const rel of expectedPages) {
+              const full = path.join(distDir, rel);
+              if (!fs.existsSync(full)) {
+                console.error("ERROR: Expected HTML page missing:", rel);
+                process.exit(1);
+              }
+            }
+
+            const noindexPattern = /<meta\s+name=["\x27]robots["\x27]\s+content=["\x27]noindex,\s*nofollow["\x27]\s*\/?>/i;
+            for (const file of htmlFiles) {
+              const rel = path.relative(distDir, file).replace(/\\/g, "/");
+              const html = fs.readFileSync(file, "utf8");
+              if (!noindexPattern.test(html)) {
+                console.error("ERROR: Missing noindex, nofollow meta tag in:", rel);
+                process.exit(1);
+              }
+              console.log("PASS noindex:", rel);
+            }
+
+            const sitemapFiles = allFiles.filter((f) => /sitemap.*\.xml$/i.test(path.basename(f)));
+            if (sitemapFiles.length > 0) {
+              console.error("ERROR: Sitemap files found in dist:", sitemapFiles);
+              process.exit(1);
+            }
+
+            const txtFiles = allFiles
+              .filter((f) => f.endsWith(".txt"))
+              .map((f) => path.relative(distDir, f).replace(/\\/g, "/"));
+            if (txtFiles.some((f) => f !== "robots.txt")) {
+              console.error("ERROR: Unexpected .txt file (possible IndexNow key):", txtFiles);
+              process.exit(1);
+            }
+
+            const robotsPath = path.join(distDir, "robots.txt");
+            if (!fs.existsSync(robotsPath)) {
+              console.error("ERROR: robots.txt missing in dist");
+              process.exit(1);
+            }
+            const robots = fs.readFileSync(robotsPath, "utf8");
+            if (!/Allow:\s*\//i.test(robots) || /Disallow:/i.test(robots) || /Sitemap:/i.test(robots)) {
+              console.error("ERROR: Invalid robots.txt content:\n" + robots);
+              process.exit(1);
+            }
+
+            if (!fs.existsSync(path.join(distDir, ".nojekyll"))) {
+              console.error("ERROR: .nojekyll missing in dist");
+              process.exit(1);
+            }
+
+            console.log(`ALL CHECKS PASSED: ${htmlFiles.length} HTML files verified with noindex, nofollow.`);
+          '
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
