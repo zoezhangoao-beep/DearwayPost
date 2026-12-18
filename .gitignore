@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build outputs & Astro/Cloudflare generated files
+dist/
+.astro/
+.cloudflare/
+
+# Environment & local secrets
+.env
+.env.*
+.dev.vars
+
+# OS / Editor
+.DS_Store
+Thumbs.db

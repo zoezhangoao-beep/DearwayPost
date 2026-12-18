@@ -1,0 +1,51 @@
+---
+import { withBase } from '../../utils/paths';
+---
+
+<section class="dw-section dw-bg-cream dw-create-band">
+  <div class="dw-container">
+    <div class="dw-create-band-card">
+      <p class="dw-eyebrow">Ready When You Are</p>
+      <h2 class="dw-h2">Turn a Travel Snapshot Into Something Worth Keeping</h2>
+      <p class="dw-create-band-sub">
+        No account required to begin. Craft both sides of your postcard in minutes.
+      </p>
+      <a href={withBase('/create')} class="dw-btn dw-btn-primary">Create Your Postcard</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dw-create-band {
+    padding-top: 1rem;
+    padding-bottom: 3.75rem;
+  }
+
+  .dw-create-band-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.15rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--dw-cream-soft);
+    border: 1px solid rgba(155, 175, 154, 0.45);
+    box-shadow: var(--dw-shadow-sm);
+  }
+
+  .dw-create-band-sub {
+    margin: 0 0 1.4rem;
+    color: var(--dw-muted);
+    max-width: 48ch;
+  }
+
+  @media (min-width: 900px) {
+    .dw-create-band {
+      padding-top: 1.25rem;
+      padding-bottom: 4.5rem;
+    }
+    .dw-create-band-card {
+      padding: 2.75rem 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,369 @@
+---
+import HeroShowcase from './HeroShowcase';
+import { withBase } from '../../utils/paths';
+---
+
+<section class="dw-section dw-bg-cream dw-hero">
+  <div class="dw-container dw-hero-grid">
+    <div class="dw-hero-copy">
+      <p class="dw-eyebrow">Digital Travel Postcards</p>
+      <h1 class="dw-hero-title">More Than a Postcard. A Piece of Your Journey.</h1>
+      <p class="dw-hero-sub">
+        Capture where you are, remember how you feel, and send a little piece of your journey to someone who comes to mind when you see something beautiful.
+      </p>
+      <div class="dw-hero-cta-row">
+        <a href={withBase('/create')} class="dw-btn dw-btn-primary">Create Your Postcard</a>
+        <a href="#gallery" class="dw-btn dw-btn-secondary">Explore Gallery</a>
+      </div>
+    </div>
+
+    <div class="dw-hero-visual">
+      <HeroShowcase client:load />
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .dw-hero {
+    padding-top: 2.25rem;
+    padding-bottom: 3rem;
+  }
+
+  .dw-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .dw-hero-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4.8vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--dw-ink);
+  }
+
+  .dw-hero-sub {
+    margin: 0 0 1.65rem;
+    font-size: clamp(1rem, 1.8vw, 1.14rem);
+    color: var(--dw-muted);
+    max-width: 50ch;
+  }
+
+  .dw-hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .dw-hero-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .dw-hero-stage {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 1.75rem 0.5rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dw-hero-mini {
+    position: absolute;
+    background-color: var(--dw-cream-soft);
+    border: 1px solid rgba(128, 107, 88, 0.22);
+    border-radius: 10px;
+    padding: 0.38rem 0.38rem 0.45rem;
+    box-shadow: var(--dw-shadow-md);
+    pointer-events: none;
+  }
+
+  .dw-hero-mini-left {
+    width: 104px;
+    left: 0;
+    top: 0.25rem;
+    transform: rotate(-8deg);
+    z-index: 1;
+  }
+
+  .dw-hero-mini-right {
+    width: 112px;
+    right: 0;
+    bottom: 3.15rem;
+    transform: rotate(7deg);
+    z-index: 1;
+  }
+
+  .dw-mini-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .dw-hero-mini-left .dw-mini-photo {
+    aspect-ratio: 3 / 4;
+  }
+
+  .dw-mini-caption {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-serif);
+    font-size: 0.65rem;
+    color: var(--dw-brown);
+    text-align: center;
+  }
+
+  .dw-hero-main-btn {
+    position: relative;
+    z-index: 3;
+    width: min(100%, 336px);
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    perspective: 1200px;
+    animation: dw-hero-float 6s ease-in-out infinite;
+  }
+
+  @keyframes dw-hero-float {
+    0%, 100% {
+      transform: translateY(0px) rotate(-1.5deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(-0.5deg);
+    }
+  }
+
+  .dw-hero-card-3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dw-hero-main-btn.is-flipped .dw-hero-card-3d {
+    transform: rotateY(180deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dw-hero-main-btn:hover .dw-hero-card-3d {
+      transform: rotateY(180deg);
+    }
+    .dw-hero-main-btn.is-flipped:hover .dw-hero-card-3d {
+      transform: rotateY(0deg);
+    }
+  }
+
+  .dw-hero-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    background-color: var(--dw-cream-soft);
+    border: 1px solid rgba(128, 107, 88, 0.28);
+    box-shadow: var(--dw-shadow-lg);
+    padding: 0.6rem;
+  }
+
+  .dw-hero-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dw-hero-photo-wrap {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    border-radius: 9px;
+    overflow: hidden;
+  }
+
+  .dw-hero-stamp-pill {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.16rem 0.48rem;
+    border-radius: 4px;
+    background-color: rgba(245, 240, 229, 0.9);
+    border: 1px dashed var(--dw-brown);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--dw-brown);
+  }
+
+  .dw-hero-front-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.45rem;
+  }
+
+  .dw-hero-loc {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dw-ink);
+    text-align: left;
+  }
+
+  .dw-hero-date {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--dw-brown);
+    text-align: left;
+  }
+
+  .dw-hero-postmark-ring {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(155, 175, 154, 0.9);
+    display: grid;
+    place-items: center;
+    font-size: 0.52rem;
+    font-weight: 700;
+    color: var(--dw-sage-deep);
+    transform: rotate(-12deg);
+  }
+
+  .dw-hero-back {
+    transform: rotateY(180deg);
+    display: grid;
+    grid-template-columns: 1.85fr 1px 1fr;
+    gap: 0.65rem;
+    padding: 0.9rem;
+    text-align: left;
+    background-color: #fbf7ed;
+  }
+
+  .dw-hero-back-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dw-hero-script-salutation,
+  .dw-hero-script-body,
+  .dw-hero-script-sign {
+    font-family: var(--font-script);
+    color: #46372a;
+  }
+
+  .dw-hero-script-salutation {
+    font-size: 0.88rem;
+  }
+
+  .dw-hero-script-body {
+    margin: 0.25rem 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .dw-hero-script-sign {
+    font-size: 0.82rem;
+  }
+
+  .dw-hero-back-divider {
+    background-color: rgba(128, 107, 88, 0.25);
+  }
+
+  .dw-hero-back-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .dw-hero-back-stamp {
+    width: 42px;
+    height: 50px;
+    border-radius: 4px;
+    background-color: var(--dw-sage);
+    border: 2px dotted var(--dw-cream);
+    color: var(--dw-cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.82rem;
+    line-height: 1;
+  }
+
+  .dw-hero-back-stamp small {
+    font-size: 0.45rem;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  .dw-hero-back-lines {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .dw-hero-back-lines span {
+    display: block;
+    height: 1px;
+    background-color: rgba(128, 107, 88, 0.22);
+  }
+
+  .dw-hero-flip-hint {
+    position: relative;
+    z-index: 4;
+    margin: 1.25rem 0 0;
+    font-size: 0.78rem;
+    color: var(--dw-brown);
+  }
+
+  .dw-hint-desktop {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dw-hint-desktop {
+      display: inline;
+    }
+    .dw-hint-mobile {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .dw-hero {
+      padding-top: 3.75rem;
+      padding-bottom: 4.5rem;
+    }
+    .dw-hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+    }
+    .dw-hero-stage {
+      max-width: 480px;
+      padding: 2rem 1rem 2.25rem;
+    }
+    .dw-hero-main-btn {
+      width: 370px;
+    }
+    .dw-hero-mini-left {
+      width: 130px;
+    }
+    .dw-hero-mini-right {
+      width: 148px;
+    }
+  }
+</style>

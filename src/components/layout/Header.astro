@@ -1,0 +1,527 @@
+---
+import { DESKTOP_EXPLORE_LINKS, DESKTOP_TOP_LINKS } from '../../data/navigation';
+import { withBase } from '../../utils/paths';
+import MobileMenu from './MobileMenu';
+---
+
+<header class="dw-header">
+  <div class="dw-container dw-header-inner">
+    <a href={withBase('/')} class="dw-brand" aria-label="DearwayPost Home">
+      <img src={withBase('/favicon.svg')} alt="" width="28" height="28" class="dw-brand-icon" />
+      <span class="dw-brand-name">DearwayPost</span>
+    </a>
+
+    <nav class="dw-desktop-nav" aria-label="Primary Navigation">
+      {
+        DESKTOP_TOP_LINKS.map((item) => (
+          <a href={item.href} class="dw-nav-link">
+            <span>{item.label}</span>
+          </a>
+        ))
+      }
+
+      <div class="dw-explore-wrap" data-explore-dropdown>
+        <button
+          type="button"
+          class="dw-nav-link dw-explore-trigger"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="dw-explore-menu"
+        >
+          <span>Explore</span>
+          <svg
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="dw-explore-chevron"
+            aria-hidden="true"
+          >
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+
+        <div
+          id="dw-explore-menu"
+          class="dw-explore-menu"
+          role="menu"
+          aria-label="Explore DearwayPost"
+          hidden
+        >
+          {
+            DESKTOP_EXPLORE_LINKS.map((item) => (
+              <a href={item.href} class="dw-explore-item" role="menuitem">
+                <span>{item.label}</span>
+                {item.badge && <span class="dw-badge-soon">{item.badge}</span>}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </nav>
+
+    <div class="dw-header-actions">
+      <a href={withBase('/auth')} class="dw-header-auth">Sign In / Sign Up</a>
+      <a href={withBase('/create')} class="dw-header-create">Create Postcard</a>
+      <div class="dw-mobile-menu-wrap">
+        <MobileMenu client:load />
+      </div>
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  .dw-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: rgba(245, 240, 229, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--dw-border);
+  }
+
+  .dw-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    min-height: 58px;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .dw-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .dw-brand-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+  }
+
+  .dw-brand-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.86rem;
+    letter-spacing: -0.025em;
+    color: var(--dw-sage-deep);
+  }
+
+  .dw-desktop-nav {
+    display: none;
+  }
+
+  .dw-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.22rem;
+    flex-shrink: 0;
+  }
+
+  .dw-header-auth {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 0 0.26rem;
+    border-radius: 999px;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--dw-brown);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .dw-header-auth:hover {
+    background-color: rgba(128, 107, 88, 0.08);
+  }
+
+  .dw-header-create {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 0 0.42rem;
+    border-radius: 999px;
+    background-color: var(--dw-sage-deep);
+    color: var(--dw-cream);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(62, 79, 65, 0.18);
+  }
+
+  .dw-header-create:hover {
+    background-color: var(--dw-sage-dark);
+  }
+
+  .dw-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid rgba(128, 107, 88, 0.28);
+    border-radius: 8px;
+    background-color: var(--dw-cream-soft);
+    color: var(--dw-ink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 480px) {
+    .dw-brand-icon {
+      width: 24px;
+      height: 24px;
+    }
+    .dw-brand-name {
+      font-size: 1rem;
+    }
+    .dw-header-actions {
+      gap: 0.4rem;
+    }
+    .dw-header-auth,
+    .dw-header-create {
+      min-height: 36px;
+      font-size: 0.76rem;
+      padding: 0 0.68rem;
+    }
+    .dw-menu-trigger {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  .dw-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background-color: rgba(34, 27, 21, 0.45);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .dw-drawer {
+    width: min(86vw, 330px);
+    height: 100%;
+    background-color: var(--dw-cream);
+    border-left: 1px solid var(--dw-border);
+    box-shadow: -12px 0 32px rgba(34, 27, 21, 0.22);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+  }
+
+  .dw-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--dw-border);
+  }
+
+  .dw-drawer-brand {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dw-sage-deep);
+  }
+
+  .dw-drawer-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--dw-border);
+    background-color: var(--dw-cream-soft);
+    color: var(--dw-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .dw-drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .dw-drawer-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.6rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--dw-ink);
+  }
+
+  .dw-drawer-sublink {
+    padding-left: 0.9rem;
+    font-size: 0.92rem;
+  }
+
+  .dw-drawer-group-label {
+    margin-top: 0.65rem;
+    padding: 0.3rem 0.6rem 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dw-brown);
+  }
+
+  .dw-drawer-link:hover {
+    background-color: rgba(155, 175, 154, 0.16);
+  }
+
+  .dw-drawer-actions {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dw-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 1024px) {
+    .dw-header-inner {
+      min-height: 70px;
+      gap: 1rem;
+    }
+
+    .dw-brand-icon {
+      width: 30px;
+      height: 30px;
+    }
+
+    .dw-brand-name {
+      font-size: 1.24rem;
+    }
+
+    .dw-desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .dw-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      min-height: 38px;
+      padding: 0.25rem 0.35rem;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--dw-ink);
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 8px;
+    }
+
+    .dw-nav-link:hover {
+      color: var(--dw-sage-deep);
+    }
+
+    .dw-explore-wrap {
+      position: relative;
+    }
+
+    .dw-explore-trigger {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .dw-explore-chevron {
+      transition: transform 0.18s ease;
+    }
+
+    .dw-explore-trigger[aria-expanded='true'] .dw-explore-chevron {
+      transform: rotate(180deg);
+    }
+
+    .dw-explore-menu {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      min-width: 268px;
+      padding: 0.45rem;
+      border-radius: 12px;
+      background-color: var(--dw-cream-soft);
+      border: 1px solid var(--dw-border);
+      box-shadow: var(--dw-shadow-md);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .dw-explore-menu[hidden] {
+      display: none;
+    }
+
+    .dw-explore-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.62rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--dw-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .dw-explore-item:hover,
+    .dw-explore-item:focus-visible {
+      background-color: rgba(155, 175, 154, 0.18);
+      color: var(--dw-sage-deep);
+    }
+
+    .dw-header-actions {
+      gap: 0.65rem;
+    }
+
+    .dw-header-auth {
+      min-height: 40px;
+      padding: 0 0.9rem;
+      font-size: 0.88rem;
+      border: 1px solid rgba(128, 107, 88, 0.3);
+    }
+
+    .dw-header-create {
+      min-height: 40px;
+      padding: 0 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .dw-mobile-menu-wrap {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('[data-explore-dropdown]');
+  if (root instanceof HTMLElement) {
+    const trigger = root.querySelector('button[aria-controls="dw-explore-menu"]');
+    const menu = root.querySelector('#dw-explore-menu');
+    const items = Array.from(root.querySelectorAll('[role="menuitem"]')).filter(
+      (el): el is HTMLAnchorElement => el instanceof HTMLAnchorElement
+    );
+
+    if (trigger instanceof HTMLButtonElement && menu instanceof HTMLElement) {
+      let closeTimer: number | undefined;
+      let openedByHoverAt = 0;
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      const setOpen = (next: boolean) => {
+        trigger.setAttribute('aria-expanded', String(next));
+        menu.hidden = !next;
+      };
+
+      const clearTimer = () => {
+        if (closeTimer !== undefined) {
+          window.clearTimeout(closeTimer);
+          closeTimer = undefined;
+        }
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearTimer();
+        // Avoid hover-open immediately followed by click-close when pointer moves onto button and clicks
+        if (!menu.hidden && performance.now() - openedByHoverAt < 350) {
+          openedByHoverAt = 0;
+          setOpen(true);
+          return;
+        }
+        openedByHoverAt = 0;
+        setOpen(menu.hidden);
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setOpen(true);
+          items[0]?.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setOpen(true);
+          items[items.length - 1]?.focus();
+        } else if (e.key === 'Escape') {
+          setOpen(false);
+        }
+      });
+
+      menu.addEventListener('keydown', (e) => {
+        const currentIndex = items.indexOf(document.activeElement as HTMLAnchorElement);
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = items[(currentIndex + 1) % items.length];
+          next?.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = items[(currentIndex - 1 + items.length) % items.length];
+          prev?.focus();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+
+      items.forEach((item) => {
+        item.addEventListener('click', () => setOpen(false));
+      });
+
+      root.addEventListener('mouseenter', () => {
+        if (!canHover.matches) return;
+        clearTimer();
+        if (menu.hidden) {
+          openedByHoverAt = performance.now();
+          setOpen(true);
+        }
+      });
+
+      root.addEventListener('mouseleave', () => {
+        if (!canHover.matches) return;
+        clearTimer();
+        closeTimer = window.setTimeout(() => setOpen(false), 120);
+      });
+
+      root.addEventListener('focusout', (e) => {
+        const nextFocus = e.relatedTarget;
+        if (nextFocus instanceof Node && root.contains(nextFocus)) return;
+        setOpen(false);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target instanceof Node && !root.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+    }
+  }
+</script>

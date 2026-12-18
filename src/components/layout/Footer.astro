@@ -1,0 +1,166 @@
+---
+import { FOOTER_COLUMNS } from '../../data/navigation';
+import { withBase } from '../../utils/paths';
+---
+
+<footer class="dw-footer">
+  <div class="dw-container">
+    <div class="dw-footer-grid">
+      <div class="dw-footer-brand-col">
+        <a href={withBase('/')} class="dw-footer-brand">
+          <img src={withBase('/favicon.svg')} alt="" width="30" height="30" class="dw-footer-icon" />
+          <span>DearwayPost</span>
+        </a>
+        <p class="dw-footer-tagline">A little moment, sent with love.</p>
+        <p class="dw-footer-note">
+          Warm, personal digital travel postcards crafted to keep real places and real feelings close.
+        </p>
+      </div>
+
+      {
+        FOOTER_COLUMNS.map((col) => (
+          <div class="dw-footer-col">
+            <h3 class="dw-footer-heading">{col.title}</h3>
+            <ul class="dw-footer-list">
+              {col.links.map((item) => (
+                <li>
+                  <a href={item.href} class="dw-footer-link">
+                    <span>{item.label}</span>
+                    {item.badge && <span class="dw-footer-soon">{item.badge}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="dw-footer-bottom">
+      <p class="dw-footer-copy">&copy; 2026 DearwayPost. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .dw-footer {
+    background-color: var(--dw-sage-deep);
+    color: var(--dw-cream);
+    padding: 3.5rem 0 2rem;
+    border-top: 1px solid rgba(245, 240, 229, 0.14);
+  }
+
+  .dw-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .dw-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dw-cream);
+  }
+
+  .dw-footer-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+  }
+
+  .dw-footer-tagline {
+    margin: 0.75rem 0 0.4rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.02rem;
+    color: #e4ddcf;
+  }
+
+  .dw-footer-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(245, 240, 229, 0.76);
+    max-width: 34ch;
+  }
+
+  .dw-footer-heading {
+    margin: 0 0 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #cdd8cb;
+  }
+
+  .dw-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .dw-footer-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.45rem;
+    font-size: 0.92rem;
+    color: rgba(245, 240, 229, 0.88);
+    text-decoration: none;
+  }
+
+  .dw-footer-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dw-footer-soon {
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    background-color: rgba(245, 240, 229, 0.14);
+    color: rgba(245, 240, 229, 0.92);
+    white-space: nowrap;
+  }
+
+  .dw-footer-bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(245, 240, 229, 0.16);
+  }
+
+  .dw-footer-copy {
+    margin: 0;
+    font-size: 0.84rem;
+    color: rgba(245, 240, 229, 0.7);
+  }
+
+  @media (min-width: 640px) {
+    .dw-footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dw-footer-brand-col {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .dw-footer-grid {
+      grid-template-columns: 1.45fr 1.25fr 1fr 0.9fr 0.95fr;
+      gap: 1.75rem;
+    }
+    .dw-footer-brand-col {
+      grid-column: auto;
+    }
+  }
+</style>

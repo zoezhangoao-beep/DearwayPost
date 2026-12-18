@@ -1,0 +1,205 @@
+---
+const steps = [
+  {
+    number: '01',
+    heading: 'Step 1 — Capture a Moment',
+    description:
+      'Take a photo or choose one from your trip. Keep the original date and location details whenever reliable information is available.',
+    icon: 'camera',
+    futureLabel: null,
+    futureNote: null,
+  },
+  {
+    number: '02',
+    heading: 'Step 2 — Make It Yours',
+    description:
+      'Write what you felt, choose vintage paper and stamps, and arrange every detail.',
+    icon: 'pen',
+    futureLabel: null,
+    futureNote: null,
+  },
+  {
+    number: '03',
+    heading: 'Step 3 — Send a Little Love',
+    description:
+      'Send a private postcard link by email or share it directly with someone special.',
+    icon: 'mail',
+    futureLabel: null,
+    futureNote: null,
+  },
+  {
+    number: '04',
+    heading: 'Step 4 — Bring Your Journeys Together',
+    description:
+      'One day, bring your travel postcards together in a beautiful memory book—a collection of places, moments, and feelings worth remembering.',
+    icon: 'book',
+    futureLabel: 'A Memory Book Is Coming',
+    futureNote:
+      'Upcoming Phase 2 feature via My Memories — Memory Book creation and downloads are not yet available.',
+  },
+] as const;
+---
+
+<section id="how-it-works" class="dw-section dw-bg-cream dw-hiw-section">
+  <div class="dw-container">
+    <div class="dw-hiw-head">
+      <p class="dw-eyebrow">How It Works</p>
+      <h2 class="dw-h2">From a Single Snapshot to a Keepsake</h2>
+    </div>
+
+    <!-- Strictly no connecting lines or arrows (Homepage V1.0 §3.3) -->
+    <ol class="dw-hiw-grid">
+      {
+        steps.map((step) => (
+          <li class={`dw-hiw-card ${step.futureLabel ? 'is-future' : ''}`}>
+            <div class="dw-hiw-top">
+              <span class="dw-hiw-num">{step.number}</span>
+              <div class="dw-hiw-illus" aria-hidden="true">
+                {step.icon === 'camera' && (
+                  <svg viewBox="0 0 64 48" width="52" height="39" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="8" y="12" width="48" height="30" rx="5" fill="#FBF8F1" />
+                    <path d="M22 12 L26 7 H38 L42 12" />
+                    <circle cx="32" cy="27" r="8" stroke="#9BAF9A" />
+                    <circle cx="48" cy="18" r="1.5" fill="currentColor" />
+                  </svg>
+                )}
+                {step.icon === 'pen' && (
+                  <svg viewBox="0 0 64 48" width="52" height="39" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="10" y="8" width="44" height="32" rx="4" fill="#FBF8F1" />
+                    <line x1="16" y1="18" x2="34" y2="18" stroke="#9BAF9A" />
+                    <line x1="16" y1="26" x2="30" y2="26" stroke="#9BAF9A" />
+                    <rect x="40" y="13" width="9" height="11" rx="1" stroke="#806B58" />
+                  </svg>
+                )}
+                {step.icon === 'mail' && (
+                  <svg viewBox="0 0 64 48" width="52" height="39" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="8" y="10" width="48" height="28" rx="4" fill="#FBF8F1" />
+                    <path d="M8 12 L32 28 L56 12" />
+                    <circle cx="32" cy="27" r="4" fill="#9BAF9A" stroke="none" />
+                  </svg>
+                )}
+                {step.icon === 'book' && (
+                  <svg viewBox="0 0 64 48" width="52" height="39" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 11 C18 9, 27 10, 32 14 C37 10, 46 9, 52 11 V38 C46 36, 37 37, 32 40 C27 37, 18 36, 12 38 Z" fill="#FBF8F1" />
+                    <line x1="32" y1="14" x2="32" y2="40" stroke="#9BAF9A" />
+                    <line x1="18" y1="20" x2="27" y2="20" stroke="#C8B8A6" />
+                    <line x1="37" y1="20" x2="46" y2="20" stroke="#C8B8A6" />
+                  </svg>
+                )}
+              </div>
+            </div>
+
+            {step.futureLabel && (
+              <div class="dw-hiw-future-badge">
+                <span class="dw-badge-soon">{step.futureLabel}</span>
+              </div>
+            )}
+
+            <h3 class="dw-hiw-title">{step.heading}</h3>
+            <p class="dw-hiw-desc">{step.description}</p>
+            {step.futureNote && <p class="dw-hiw-future-note">{step.futureNote}</p>}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .dw-hiw-section {
+    padding-bottom: 2.25rem;
+  }
+
+  .dw-hiw-head {
+    margin-bottom: 2rem;
+  }
+
+  .dw-hiw-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .dw-hiw-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--dw-cream-soft);
+    border: 1px solid var(--dw-border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--dw-shadow-sm);
+  }
+
+  .dw-hiw-card.is-future {
+    border-style: dashed;
+    border-color: rgba(155, 175, 154, 0.72);
+    background-color: #f8f7f0;
+  }
+
+  .dw-hiw-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .dw-hiw-num {
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--dw-sage-deep);
+    line-height: 1;
+  }
+
+  .dw-hiw-illus {
+    color: var(--dw-brown);
+  }
+
+  .dw-hiw-future-badge {
+    margin-bottom: 0.5rem;
+  }
+
+  .dw-hiw-title {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    line-height: 1.3;
+    color: var(--dw-ink);
+  }
+
+  .dw-hiw-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--dw-muted);
+  }
+
+  .dw-hiw-future-note {
+    margin: 0.8rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px dashed rgba(128, 107, 88, 0.22);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--dw-sage-deep);
+  }
+
+  @media (min-width: 640px) {
+    .dw-hiw-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .dw-hiw-section {
+      padding-bottom: 2.75rem;
+    }
+    .dw-hiw-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+  }
+</style>

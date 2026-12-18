@@ -1,0 +1,126 @@
+---
+import { INSPIRATION_CARDS } from '../../data/gallery';
+import { withBase } from '../../utils/paths';
+import { SceneArtwork } from '../gallery/PostcardArtwork';
+---
+
+<section class="dw-section dw-bg-beige">
+  <div class="dw-container">
+    <div class="dw-section-head">
+      <p class="dw-eyebrow">Postcard Inspiration</p>
+      <h2 class="dw-h2">Moments Worth Sending</h2>
+      <p class="dw-lead">
+        Pick a mood to start your postcard with a matching paper, typography, and postal aesthetic.
+      </p>
+    </div>
+
+    <div class="dw-inspiration-grid">
+      {
+        INSPIRATION_CARDS.map((card) => (
+          <a href={withBase(`/create?preset=${card.slug}`)} class="dw-insp-card">
+            <div class="dw-insp-thumb">
+              <SceneArtwork sceneId={card.sceneId} title={card.title} />
+            </div>
+            <div class="dw-insp-body">
+              <h3 class="dw-insp-title">{card.title}</h3>
+              <p class="dw-insp-desc">{card.description}</p>
+              <span class="dw-insp-style">{card.styleLabel}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .dw-section-head {
+    margin-bottom: 2rem;
+  }
+
+  /* Required by Homepage V1.0 §3.2: 2-column grid on BOTH mobile and desktop */
+  .dw-inspiration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .dw-insp-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    background-color: var(--dw-cream-soft);
+    border: 1px solid var(--dw-border);
+    border-radius: var(--radius-md);
+    padding: 0.55rem;
+    box-shadow: var(--dw-shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .dw-insp-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--dw-shadow-md);
+    border-color: rgba(155, 175, 154, 0.85);
+  }
+
+  .dw-insp-thumb {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .dw-insp-body {
+    padding: 0.65rem 0.2rem 0.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1;
+  }
+
+  .dw-insp-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.25;
+    color: var(--dw-ink);
+  }
+
+  .dw-insp-desc {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--dw-muted);
+  }
+
+  .dw-insp-style {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--dw-sage-deep);
+  }
+
+  @media (min-width: 768px) {
+    .dw-inspiration-grid {
+      gap: 1.5rem;
+    }
+    .dw-insp-card {
+      padding: 0.9rem;
+      border-radius: var(--radius-lg);
+    }
+    .dw-insp-body {
+      padding: 0.95rem 0.35rem 0.35rem;
+      gap: 0.45rem;
+    }
+    .dw-insp-title {
+      font-size: 1.24rem;
+    }
+    .dw-insp-desc {
+      font-size: 0.95rem;
+    }
+    .dw-insp-style {
+      font-size: 0.8rem;
+    }
+  }
+</style>

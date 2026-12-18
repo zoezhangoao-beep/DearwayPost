@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout title="Contact — DearwayPost">
+  <section class="dw-section dw-bg-cream">
+    <div class="dw-container" style="max-width: 760px;">
+      <p class="dw-eyebrow">Support</p>
+      <h1 class="dw-h2">Contact Us</h1>
+      <p class="dw-lead" style="margin-bottom: 1.5rem;">
+        This page reserves the contact structure for DearwayPost. Dedicated support contact details and messaging options will be finalized before public launch.
+      </p>
+      <a href={withBase('/#faq')} class="dw-btn dw-btn-secondary">Read Frequently Asked Questions</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout title="Postcard Studio — DearwayPost">
+  <section class="dw-section dw-bg-cream">
+    <div class="dw-container" style="max-width: 760px;">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.6rem;">
+        <p class="dw-eyebrow" style="margin:0;">Postcard Studio</p>
+        <span class="dw-badge-soon">Next Milestone</span>
+      </div>
+      <h1 class="dw-h2">Create Your Postcard</h1>
+      <p class="dw-lead" style="margin-bottom: 1.5rem;">
+        The interactive Postcard Studio—with photo capture, location detection, paper and stamp customization, Surprise Me, and JPG export—is scheduled for the next development phase.
+      </p>
+      <div style="padding:1.25rem;border-radius:12px;background:var(--dw-cream-soft);border:1px solid var(--dw-border);margin-bottom:1.5rem;">
+        <p style="margin:0;color:var(--dw-muted);font-size:0.95rem;">
+          In this Homepage Phase 1 preview, you can explore the homepage inspiration presets and interact with all 8 postcards in the 3D Gallery.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href={withBase('/#gallery')} class="dw-btn dw-btn-primary">Explore Postcard Gallery</a>
+        <a href={withBase('/')} class="dw-btn dw-btn-secondary">Back to Home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

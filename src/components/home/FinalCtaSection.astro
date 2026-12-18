@@ -1,0 +1,33 @@
+---
+import { withBase } from '../../utils/paths';
+---
+
+<section class="dw-section dw-bg-beige dw-final-cta">
+  <div class="dw-container dw-final-inner">
+    <h2 class="dw-h2">Every Journey Leaves a Story. Make Yours a Postcard.</h2>
+    <p class="dw-final-sub">
+      Some moments are too beautiful to keep to yourself. Turn yours into something worth sharing.
+    </p>
+    <a href={withBase('/create')} class="dw-btn dw-btn-primary">Create Your Postcard</a>
+  </div>
+</section>
+
+<style>
+  .dw-final-cta {
+    padding: 4rem 0;
+  }
+
+  .dw-final-inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dw-final-sub {
+    margin: 0 0 1.6rem;
+    font-size: 1.03rem;
+    color: var(--dw-muted);
+    max-width: 50ch;
+  }
+</style>

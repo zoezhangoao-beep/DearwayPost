@@ -1,0 +1,45 @@
+name: Generate Lockfile (pnpm 12.29.0)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm 12.29.0
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.29.0'
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify pnpm version
+        run: |
+          PNPM_VER=$(pnpm -v)
+          echo "Detected pnpm: $PNPM_VER"
+          test "$PNPM_VER" = "12.29.0"
+
+      - name: Regenerate pnpm-lock.yaml
+        run: pnpm install --lockfile-only
+
+      - name: Commit updated pnpm-lock.yaml
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          if git diff --cached --quiet; then
+            echo "No lockfile changes."
+          else
+            git commit -m "chore: update pnpm-lock.yaml with pnpm 12.29.0"
+            git push
+          fi

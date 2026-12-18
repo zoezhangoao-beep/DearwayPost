@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout title="Sign In / Sign Up — DearwayPost">
+  <section class="dw-section dw-bg-cream">
+    <div class="dw-container" style="max-width: 760px;">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.6rem;">
+        <p class="dw-eyebrow" style="margin:0;">Account</p>
+        <span class="dw-badge-soon">Upcoming</span>
+      </div>
+      <h1 class="dw-h2">Sign In / Sign Up</h1>
+      <p class="dw-lead" style="margin-bottom: 1.5rem;">
+        Free accounts for saving postcard history and future personal collections will be introduced in a later development milestone. Guest Mode creation will always remain available without registering.
+      </p>
+      <a href={withBase('/')} class="dw-btn dw-btn-primary">Return to Home</a>
+    </div>
+  </section>
+</BaseLayout>

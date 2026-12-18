@@ -1,0 +1,108 @@
+---
+import { HOMEPAGE_FAQS } from '../../data/faq';
+---
+
+<section id="faq" class="dw-section dw-bg-cream">
+  <div class="dw-container dw-faq-wrap">
+    <div class="dw-faq-head">
+      <p class="dw-eyebrow">FAQ</p>
+      <h2 class="dw-h2">Frequently Asked Questions</h2>
+    </div>
+
+    <!-- All collapsed by default (Homepage V1.0 §3.8) -->
+    <div class="dw-faq-list">
+      {
+        HOMEPAGE_FAQS.map((item) => (
+          <details class="dw-faq-item">
+            <summary class="dw-faq-q">
+              <span>{item.question}</span>
+              <span class="dw-faq-plus" aria-hidden="true" />
+            </summary>
+            <div class="dw-faq-a">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .dw-faq-wrap {
+    max-width: 820px;
+  }
+
+  .dw-faq-head {
+    margin-bottom: 1.75rem;
+  }
+
+  .dw-faq-list {
+    border-top: 1px solid var(--dw-border);
+  }
+
+  .dw-faq-item {
+    border-bottom: 1px solid var(--dw-border);
+  }
+
+  .dw-faq-q {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 54px;
+    padding: 1rem 0.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--dw-ink);
+    cursor: pointer;
+  }
+
+  .dw-faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .dw-faq-plus {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: rgba(155, 175, 154, 0.22);
+  }
+
+  .dw-faq-plus::before,
+  .dw-faq-plus::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 2px;
+    background-color: var(--dw-sage-deep);
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .dw-faq-plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .dw-faq-item[open] .dw-faq-plus::after {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  .dw-faq-a {
+    padding: 0 0.25rem 1.1rem;
+  }
+
+  .dw-faq-a p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--dw-muted);
+    line-height: 1.65;
+  }
+</style>
