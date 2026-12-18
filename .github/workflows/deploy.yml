@@ -47,8 +47,8 @@ jobs:
 
       - name: Build static site
         env:
-          ASTRO_SITE: https://zoezhangoao-beep.github.io
-          ASTRO_BASE: /DearwayPost
+          ASTRO_SITE: https://dearwaypost.com
+          ASTRO_BASE: /
         run: pnpm build
 
       - name: Enforce noindex, nofollow and no-SEO-index gate
